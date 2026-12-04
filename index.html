@@ -3,36 +3,346 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Books Index</title>
+  <title>Story Shelf — Library</title>
+  <style>
+    :root {
+      --ink: #172235;
+      --muted: #6f7888;
+      --line: #e8e6e1;
+      --paper: #fbfaf7;
+      --navy: #18243a;
+      --gold: #c49a63;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(196, 154, 99, 0.10), transparent 23rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    } 
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--navy);
+      border-radius: 50%;
+      font-family: Georgia, serif;
+      font-size: 19px;
+      box-shadow: 0 6px 16px rgba(24, 36, 58, 0.16);
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    main { padding: 64px 0 80px; }
+
+    .hero {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 38px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 720px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+
+    .search {
+      position: relative;
+      flex: 0 0 280px;
+      margin-bottom: 4px;
+    }
+
+    .search svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      width: 18px;
+      transform: translateY(-50%);
+      color: #9299a5;
+    }
+
+    .search input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px 0 46px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--ink);
+      font: inherit;
+      transition: 180ms ease;
+    }
+
+    .search input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(196, 154, 99, 0.12);
+      background: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .book-card {
+      min-height: 150px;
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      border-color: #ded8cc;
+      box-shadow: 0 12px 28px rgba(43, 48, 58, 0.08);
+    }
+
+    .cover {
+      position: relative;
+      overflow: hidden;
+      min-height: 130px;
+      border-radius: 9px;
+      background: var(--cover, #7c879c);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+    }
+
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.24), transparent 42%),
+        radial-gradient(circle at 78% 78%, rgba(255,255,255,.18), transparent 28%);
+    }
+
+    .cover-number {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-family: Georgia, serif;
+      color: rgba(255,255,255,.72);
+      font-size: 11px;
+    }
+
+    .cover-monogram {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255,255,255,.58);
+      border-radius: 50%;
+      color: white;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      backdrop-filter: blur(3px);
+    }
+
+    .book-info {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 2px 4px 0;
+    }
+
+    .book-info h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      line-height: 1.18;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .arrow {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      transition: 180ms ease;
+    }
+
+    .book-card:hover .arrow {
+      color: white;
+      border-color: var(--navy);
+      background: var(--navy);
+      transform: translateX(2px);
+    }
+
+    .empty {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 60px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 28px, 1180px); }
+      header { height: 70px; }
+      main { padding-top: 42px; }
+      .hero { align-items: stretch; flex-direction: column; margin-bottom: 28px; }
+      .search { flex-basis: auto; width: 100%; }
+      h1 { font-size: 28px; }
+      .count { display: none; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .book-card { min-height: 150px; grid-template-columns: 82px minmax(0, 1fr); }
+      .cover { min-height: 130px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <nav class="pagination">
-      <ul>
-        <li>1. <a href="sgf1/index.html">Super Godfather: Ex-wife Begging Me to Get Remarried</a></li>
-        <li>2. <a href="The Ultimate Godfather/index.html">The Ultimate Godfather</a></li>
-        <li>3. <a href="The Most Powerful Godfather Becoming Billionaire Heir/index.html">Godfather Becoming Billionaire Heir</a></li>
-        <li>4. <a href="Shining Bright After Rebirth/index.html">Shining Bright After Rebirth</a></li>
-        <li>5. <a href="SCORNED EX WIFE Queen Of Ashes/index.html">SCORNED EX WIFE : Queen Of Ashes</a></li>
-        <li>6. <a href="Flash Marriage to a Stunning CEO/index.html">Flash Marriage to a Stunning CEO</a></li>
-        <li>7. <a href="Rebirth Becoming an Heiress/index.html">Rebirth: Becoming an Heiress</a></li>
-        <li>8. <a href="The Most Powerful Godfather Becoming Billionaire Heir!/index.html">The Most Powerful Godfather Becoming Billionaire Heir!</a></li>
-        <li>9. <a href="God of Evil, Crown in Battle/index.html">God of Evil, Crown in Battle</a></li>
-        <li>10. <a href="My Gorgeous Wife is an Ex-Convict!/index.html">My Gorgeous Wife is an Ex-Convict!</a></li>
-        <li>11. <a href="I Got Married Without You/index.html">I Got Married Without You</a></li>
-        <li>12. <a href="The Superior Godfather/index.html">The Superior Godfather</a></li>
-        <li>13. <a href="After Being Forced to Divorce, I Became The Supreme Godfather!/index.html">After Being Forced to Divorce, I Became The Supreme Godfather!</a></li>
-        <li>14. <a href="After Hearing the Thoughts of My Unborn Nephew/index.html">After Hearing the Thoughts of My Unborn Nephew</a></li>
-        <li>15. <a href="After hearing his inner thoughts, I escaped the wedding/index.html">After hearing his inner thoughts, I escaped the wedding</a></li>
-        <li>16. <a href="Hear my mute mother-in-law's inner voice/index.html">Hear my mute mother-in-law's inner voice</a></li>
-        <li>17. <a href="dreh/index.html">Dominance of the Rejected Ex-husband</a></li>
-        <li>18. <a href="TURRSG/index.html">The Underdog's Rebirth: Road to the Super Godfather</a></li>
-        <li>19. <a href="Apocalypse Kings Sister/index.html">Apocalypse Kings Sister</a></li>
-        <li>20. <a href="Frozen Apocalypse: Hoarding in Space/index.html">Frozen Apocalypse: Hoarding in Space</a></li>
-        <li>21. <a href="My Apocalypse: Hoard the Supplies, Collect Husbands/index.html">My Apocalypse: Hoard the Supplies, Collect Husbands</a></li>
-      </ul>
-    </nav>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="brand-mark">S</span> Story Shelf</div>
+      <div class="count" id="story-count">24 stories</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Personal library</p>
+          <h1>Story List</h1>
+        </div>
+        <label class="search" aria-label="Search books">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search" type="search" placeholder="Search the library" autocomplete="off">
+        </label>
+      </section>
+
+      <nav class="grid" id="library" aria-label="Book library">
+        <a class="book-card" href="After Being Forced to Divorce, I Became The Supreme Godfather!/index.html" style="--cover:#65758d"><span class="cover"><span class="cover-number">01</span><span class="cover-monogram">AB</span></span><span class="book-info"><h2>After Being Forced to Divorce, I Became The Supreme Godfather!</h2><span class="meta"><span>Godfather</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="After hearing his inner thoughts, I escaped the wedding/index.html" style="--cover:#50615a"><span class="cover"><span class="cover-number">02</span><span class="cover-monogram">AH</span></span><span class="book-info"><h2>After hearing his inner thoughts, I escaped the wedding</h2><span class="meta"><span>Supernatural</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="After Hearing the Thoughts of My Unborn Nephew/index.html" style="--cover:#7b6956"><span class="cover"><span class="cover-number">03</span><span class="cover-monogram">AH</span></span><span class="book-info"><h2>After Hearing the Thoughts of My Unborn Nephew</h2><span class="meta"><span>Supernatural</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="Apocalypse Kings Sister/index.html" style="--cover:#a56f67"><span class="cover"><span class="cover-number">04</span><span class="cover-monogram">AK</span></span><span class="book-info"><h2>Apocalypse Kings Sister</h2><span class="meta"><span>Apocalypse</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="Dominance of the Rejected Ex-husband/index.html" style="--cover:#3f4e67"><span class="cover"><span class="cover-number">05</span><span class="cover-monogram">DO</span></span><span class="book-info"><h2>Dominance of the Rejected Ex-husband</h2><span class="meta"><span>Revenge</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="Family&#x27;s Regret Glowing After Prison/index.html" style="--cover:#9a7b67"><span class="cover"><span class="cover-number">06</span><span class="cover-monogram">FS</span></span><span class="book-info"><h2>Family&#x27;s Regret Glowing After Prison</h2><span class="meta"><span>Drama</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="Flash Marriage to a Stunning CEO/index.html" style="--cover:#8b7e99"><span class="cover"><span class="cover-number">07</span><span class="cover-monogram">FM</span></span><span class="book-info"><h2>Flash Marriage to a Stunning CEO</h2><span class="meta"><span>Drama</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="From Apocalypse to Another World/index.html" style="--cover:#5d6d82"><span class="cover"><span class="cover-number">08</span><span class="cover-monogram">FA</span></span><span class="book-info"><h2>From Apocalypse to Another World</h2><span class="meta"><span>Apocalypse</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="Frozen Apocalypse: Hoarding in Space/index.html" style="--cover:#6d5551"><span class="cover"><span class="cover-number">09</span><span class="cover-monogram">FA</span></span><span class="book-info"><h2>Frozen Apocalypse: Hoarding in Space</h2><span class="meta"><span>Apocalypse</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="God of Evil, Crown in Battle/index.html" style="--cover:#5f7171"><span class="cover"><span class="cover-number">10</span><span class="cover-monogram">GO</span></span><span class="book-info"><h2>God of Evil, Crown in Battle</h2><span class="meta"><span>Drama</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="Hear my mute mother-in-law&#x27;s inner voice/index.html" style="--cover:#71819a"><span class="cover"><span class="cover-number">11</span><span class="cover-monogram">HM</span></span><span class="book-info"><h2>Hear my mute mother-in-law&#x27;s inner voice</h2><span class="meta"><span>Supernatural</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="I Got Married Without You/index.html" style="--cover:#7a5e78"><span class="cover"><span class="cover-number">12</span><span class="cover-monogram">IG</span></span><span class="book-info"><h2>I Got Married Without You</h2><span class="meta"><span>Romance</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="My Apocalypse: Hoard the Supplies, Collect Husbands/index.html" style="--cover:#65758d"><span class="cover"><span class="cover-number">13</span><span class="cover-monogram">MA</span></span><span class="book-info"><h2>My Apocalypse: Hoard the Supplies, Collect Husbands</h2><span class="meta"><span>Apocalypse</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="My Gorgeous Wife is an Ex-Convict!/index.html" style="--cover:#50615a"><span class="cover"><span class="cover-number">14</span><span class="cover-monogram">MG</span></span><span class="book-info"><h2>My Gorgeous Wife is an Ex-Convict!</h2><span class="meta"><span>Romance</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="Rebirth Becoming an Heiress/index.html" style="--cover:#7b6956"><span class="cover"><span class="cover-number">15</span><span class="cover-monogram">RB</span></span><span class="book-info"><h2>Rebirth Becoming an Heiress</h2><span class="meta"><span>Rebirth</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="SCORNED EX WIFE Queen Of Ashes/index.html" style="--cover:#a56f67"><span class="cover"><span class="cover-number">16</span><span class="cover-monogram">SE</span></span><span class="book-info"><h2>SCORNED EX WIFE Queen Of Ashes</h2><span class="meta"><span>Romance</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="Shining Bright After Rebirth/index.html" style="--cover:#3f4e67"><span class="cover"><span class="cover-number">17</span><span class="cover-monogram">SB</span></span><span class="book-info"><h2>Shining Bright After Rebirth</h2><span class="meta"><span>Rebirth</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="Super Godfather: Ex-wife Begging Me to Get Remarried/index.html" style="--cover:#9a7b67"><span class="cover"><span class="cover-number">18</span><span class="cover-monogram">SG</span></span><span class="book-info"><h2>Super Godfather: Ex-wife Begging Me to Get Remarried</h2><span class="meta"><span>Romance</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="Surviving the Apocalypse with My Storage Space/index.html" style="--cover:#8b7e99"><span class="cover"><span class="cover-number">19</span><span class="cover-monogram">ST</span></span><span class="book-info"><h2>Surviving the Apocalypse with My Storage Space</h2><span class="meta"><span>Apocalypse</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="The Last Queen of the Apocalypse/index.html" style="--cover:#5d6d82"><span class="cover"><span class="cover-number">20</span><span class="cover-monogram">TL</span></span><span class="book-info"><h2>The Last Queen of the Apocalypse</h2><span class="meta"><span>Apocalypse</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="The Most Powerful Godfather Becoming Billionaire Heir!/index.html" style="--cover:#6d5551"><span class="cover"><span class="cover-number">21</span><span class="cover-monogram">TM</span></span><span class="book-info"><h2>The Most Powerful Godfather Becoming Billionaire Heir!</h2><span class="meta"><span>Godfather</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="The Superior Godfather/index.html" style="--cover:#5f7171"><span class="cover"><span class="cover-number">22</span><span class="cover-monogram">TS</span></span><span class="book-info"><h2>The Superior Godfather</h2><span class="meta"><span>Godfather</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="The Ultimate Godfather/index.html" style="--cover:#71819a"><span class="cover"><span class="cover-number">23</span><span class="cover-monogram">TU</span></span><span class="book-info"><h2>The Ultimate Godfather</h2><span class="meta"><span>Godfather</span><span class="arrow">→</span></span></span></a>
+        <a class="book-card" href="The Underdog&#x27;s Rebirth: Road to the Super Godfather/index.html" style="--cover:#7a5e78"><span class="cover"><span class="cover-number">24</span><span class="cover-monogram">TU</span></span><span class="book-info"><h2>The Underdog&#x27;s Rebirth: Road to the Super Godfather</h2><span class="meta"><span>Rebirth</span><span class="arrow">→</span></span></span></a>
+        <div class="empty" id="empty">No stories match your search.</div>
+      </nav>
+    </main>
   </div>
+
+  <script>
+    const search = document.getElementById('search');
+    const cards = [...document.querySelectorAll('.book-card')];
+    const empty = document.getElementById('empty');
+
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      let shown = 0;
+
+      cards.forEach(card => {
+        const matches = card.textContent.toLowerCase().includes(query);
+        card.style.display = matches ? 'grid' : 'none';
+        if (matches) shown++;
+      });
+
+      empty.style.display = shown ? 'none' : 'block';
+    });
+  </script>
 </body>
 </html>
 
