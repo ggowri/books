@@ -112,83 +112,91 @@
     "color": "#50615a"
   },
   {
+    "title": "My Zombie Hoarding Life",
+    "folder": "My Zombie Hoarding Life",
+    "number": "15",
+    "monogram": "MZ",
+    "category": "Drama",
+    "color": "#7b6956"
+  },
+  {
     "title": "Rebirth Becoming an Heiress",
     "folder": "Rebirth Becoming an Heiress",
-    "number": "15",
+    "number": "16",
     "monogram": "RB",
     "category": "Rebirth",
-    "color": "#7b6956"
+    "color": "#a56f67"
   },
   {
     "title": "SCORNED EX WIFE Queen Of Ashes",
     "folder": "SCORNED EX WIFE Queen Of Ashes",
-    "number": "16",
+    "number": "17",
     "monogram": "SE",
     "category": "Romance",
-    "color": "#a56f67"
+    "color": "#3f4e67"
   },
   {
     "title": "Shining Bright After Rebirth",
     "folder": "Shining Bright After Rebirth",
-    "number": "17",
+    "number": "18",
     "monogram": "SB",
     "category": "Rebirth",
-    "color": "#3f4e67"
+    "color": "#9a7b67"
   },
   {
     "title": "Super Godfather: Ex-wife Begging Me to Get Remarried",
     "folder": "Super Godfather: Ex-wife Begging Me to Get Remarried",
-    "number": "18",
+    "number": "19",
     "monogram": "SG",
     "category": "Romance",
-    "color": "#9a7b67"
+    "color": "#8b7e99"
   },
   {
     "title": "Surviving the Apocalypse with My Storage Space",
     "folder": "Surviving the Apocalypse with My Storage Space",
-    "number": "19",
-    "monogram": "ST",
-    "category": "Apocalypse",
-    "color": "#8b7e99"
-  },
-  {
-    "title": "The Last Queen of the Apocalypse",
-    "folder": "The Last Queen of the Apocalypse",
     "number": "20",
-    "monogram": "TL",
+    "monogram": "ST",
     "category": "Apocalypse",
     "color": "#5d6d82"
   },
   {
-    "title": "The Most Powerful Godfather Becoming Billionaire Heir!",
-    "folder": "The Most Powerful Godfather Becoming Billionaire Heir!",
+    "title": "The Last Queen of the Apocalypse",
+    "folder": "The Last Queen of the Apocalypse",
     "number": "21",
-    "monogram": "TM",
-    "category": "Godfather",
+    "monogram": "TL",
+    "category": "Apocalypse",
     "color": "#6d5551"
   },
   {
-    "title": "The Superior Godfather",
-    "folder": "The Superior Godfather",
+    "title": "The Most Powerful Godfather Becoming Billionaire Heir!",
+    "folder": "The Most Powerful Godfather Becoming Billionaire Heir!",
     "number": "22",
-    "monogram": "TS",
+    "monogram": "TM",
     "category": "Godfather",
     "color": "#5f7171"
   },
   {
-    "title": "The Ultimate Godfather",
-    "folder": "The Ultimate Godfather",
+    "title": "The Superior Godfather",
+    "folder": "The Superior Godfather",
     "number": "23",
-    "monogram": "TU",
+    "monogram": "TS",
     "category": "Godfather",
     "color": "#71819a"
   },
   {
-    "title": "The Underdog's Rebirth: Road to the Super Godfather",
-    "folder": "The Underdog's Rebirth: Road to the Super Godfather",
+    "title": "The Ultimate Godfather",
+    "folder": "The Ultimate Godfather",
     "number": "24",
     "monogram": "TU",
-    "category": "Rebirth",
+    "category": "Godfather",
     "color": "#7a5e78"
+  },
+  {
+    "title": "The Underdog's Rebirth: Road to the Super Godfather",
+    "folder": "The Underdog's Rebirth: Road to the Super Godfather",
+    "number": "25",
+    "monogram": "TU",
+    "category": "Rebirth",
+    "color": "#65758d"
   }
 ]
