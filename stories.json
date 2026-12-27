@@ -32,179 +32,195 @@
     "color": "#a56f67"
   },
   {
+    "title": "Betrayed Godfather's Wrath",
+    "folder": "Betrayed Godfather's Wrath",
+    "number": "05",
+    "monogram": "BG",
+    "category": "Godfather",
+    "color": "#3f4e67"
+  },
+  {
     "title": "Dominance of the Rejected Ex-husband",
     "folder": "Dominance of the Rejected Ex-husband",
-    "number": "05",
+    "number": "06",
     "monogram": "DO",
     "category": "Revenge",
-    "color": "#3f4e67"
+    "color": "#9a7b67"
   },
   {
     "title": "Family's Regret Glowing After Prison",
     "folder": "Family's Regret Glowing After Prison",
-    "number": "06",
-    "monogram": "FS",
-    "category": "Drama",
-    "color": "#9a7b67"
-  },
-  {
-    "title": "Flash Marriage to a Stunning CEO",
-    "folder": "Flash Marriage to a Stunning CEO",
     "number": "07",
-    "monogram": "FM",
+    "monogram": "FS",
     "category": "Drama",
     "color": "#8b7e99"
   },
   {
-    "title": "From Apocalypse to Another World",
-    "folder": "From Apocalypse to Another World",
+    "title": "Flash Marriage to a Stunning CEO",
+    "folder": "Flash Marriage to a Stunning CEO",
     "number": "08",
-    "monogram": "FA",
-    "category": "Apocalypse",
+    "monogram": "FM",
+    "category": "Drama",
     "color": "#5d6d82"
   },
   {
-    "title": "Frozen Apocalypse: Hoarding in Space",
-    "folder": "Frozen Apocalypse: Hoarding in Space",
+    "title": "From Apocalypse to Another World",
+    "folder": "From Apocalypse to Another World",
     "number": "09",
     "monogram": "FA",
     "category": "Apocalypse",
     "color": "#6d5551"
   },
   {
+    "title": "Frozen Apocalypse: Hoarding in Space",
+    "folder": "Frozen Apocalypse: Hoarding in Space",
+    "number": "10",
+    "monogram": "FA",
+    "category": "Apocalypse",
+    "color": "#5f7171"
+  },
+  {
     "title": "God of Evil, Crown in Battle",
     "folder": "God of Evil, Crown in Battle",
-    "number": "10",
+    "number": "11",
     "monogram": "GO",
     "category": "Drama",
-    "color": "#5f7171"
+    "color": "#71819a"
   },
   {
     "title": "Hear my mute mother-in-law's inner voice",
     "folder": "Hear my mute mother-in-law's inner voice",
-    "number": "11",
+    "number": "12",
     "monogram": "HM",
     "category": "Supernatural",
-    "color": "#71819a"
+    "color": "#7a5e78"
+  },
+  {
+    "title": "Horror Apartments: Sleep, Watch Ads, Survive",
+    "folder": "Horror Apartments: Sleep, Watch Ads, Survive",
+    "number": "13",
+    "monogram": "HA",
+    "category": "Drama",
+    "color": "#65758d"
   },
   {
     "title": "I Got Married Without You",
     "folder": "I Got Married Without You",
-    "number": "12",
+    "number": "14",
     "monogram": "IG",
     "category": "Romance",
-    "color": "#7a5e78"
+    "color": "#50615a"
   },
   {
     "title": "My Apocalypse: Hoard the Supplies, Collect Husbands",
     "folder": "My Apocalypse: Hoard the Supplies, Collect Husbands",
-    "number": "13",
+    "number": "15",
     "monogram": "MA",
     "category": "Apocalypse",
-    "color": "#65758d"
+    "color": "#7b6956"
   },
   {
     "title": "My Gorgeous Wife is an Ex-Convict!",
     "folder": "My Gorgeous Wife is an Ex-Convict!",
-    "number": "14",
+    "number": "16",
     "monogram": "MG",
     "category": "Romance",
-    "color": "#50615a"
+    "color": "#a56f67"
   },
   {
     "title": "My Zombie Hoarding Life",
     "folder": "My Zombie Hoarding Life",
-    "number": "15",
+    "number": "17",
     "monogram": "MZ",
     "category": "Drama",
-    "color": "#7b6956"
+    "color": "#3f4e67"
   },
   {
     "title": "Rebirth Becoming an Heiress",
     "folder": "Rebirth Becoming an Heiress",
-    "number": "16",
-    "monogram": "RB",
-    "category": "Rebirth",
-    "color": "#a56f67"
-  },
-  {
-    "title": "SCORNED EX WIFE Queen Of Ashes",
-    "folder": "SCORNED EX WIFE Queen Of Ashes",
-    "number": "17",
-    "monogram": "SE",
-    "category": "Romance",
-    "color": "#3f4e67"
-  },
-  {
-    "title": "Shining Bright After Rebirth",
-    "folder": "Shining Bright After Rebirth",
     "number": "18",
-    "monogram": "SB",
+    "monogram": "RB",
     "category": "Rebirth",
     "color": "#9a7b67"
   },
   {
-    "title": "Super Godfather: Ex-wife Begging Me to Get Remarried",
-    "folder": "Super Godfather: Ex-wife Begging Me to Get Remarried",
+    "title": "SCORNED EX WIFE Queen Of Ashes",
+    "folder": "SCORNED EX WIFE Queen Of Ashes",
     "number": "19",
-    "monogram": "SG",
+    "monogram": "SE",
     "category": "Romance",
     "color": "#8b7e99"
   },
   {
+    "title": "Shining Bright After Rebirth",
+    "folder": "Shining Bright After Rebirth",
+    "number": "20",
+    "monogram": "SB",
+    "category": "Rebirth",
+    "color": "#5d6d82"
+  },
+  {
+    "title": "Super Godfather: Ex-wife Begging Me to Get Remarried",
+    "folder": "Super Godfather: Ex-wife Begging Me to Get Remarried",
+    "number": "21",
+    "monogram": "SG",
+    "category": "Romance",
+    "color": "#6d5551"
+  },
+  {
     "title": "Surviving the Apocalypse with My Storage Space",
     "folder": "Surviving the Apocalypse with My Storage Space",
-    "number": "20",
+    "number": "22",
     "monogram": "ST",
     "category": "Apocalypse",
-    "color": "#5d6d82"
+    "color": "#5f7171"
   },
   {
     "title": "The Last Queen of the Apocalypse",
     "folder": "The Last Queen of the Apocalypse",
-    "number": "21",
+    "number": "23",
     "monogram": "TL",
     "category": "Apocalypse",
-    "color": "#6d5551"
+    "color": "#71819a"
   },
   {
     "title": "The Most Powerful Godfather Becoming Billionaire Heir!",
     "folder": "The Most Powerful Godfather Becoming Billionaire Heir!",
-    "number": "22",
-    "monogram": "TM",
-    "category": "Godfather",
-    "color": "#5f7171"
-  },
-  {
-    "title": "The Superior Godfather",
-    "folder": "The Superior Godfather",
-    "number": "23",
-    "monogram": "TS",
-    "category": "Godfather",
-    "color": "#71819a"
-  },
-  {
-    "title": "The Ultimate Godfather",
-    "folder": "The Ultimate Godfather",
     "number": "24",
-    "monogram": "TU",
+    "monogram": "TM",
     "category": "Godfather",
     "color": "#7a5e78"
   },
   {
+    "title": "The Superior Godfather",
+    "folder": "The Superior Godfather",
+    "number": "25",
+    "monogram": "TS",
+    "category": "Godfather",
+    "color": "#65758d"
+  },
+  {
+    "title": "The Ultimate Godfather",
+    "folder": "The Ultimate Godfather",
+    "number": "26",
+    "monogram": "TU",
+    "category": "Godfather",
+    "color": "#50615a"
+  },
+  {
     "title": "The Underdog's Rebirth: Road to the Super Godfather",
     "folder": "The Underdog's Rebirth: Road to the Super Godfather",
-    "number": "25",
+    "number": "27",
     "monogram": "TU",
     "category": "Rebirth",
-    "color": "#65758d"
+    "color": "#7b6956"
   },
   {
     "title": "Traded Away, She Returned as the Summoner Queen",
     "folder": "Traded Away, She Returned as the Summoner Queen",
-    "number": "26",
+    "number": "28",
     "monogram": "TA",
     "category": "Drama",
-    "color": "#50615a"
+    "color": "#a56f67"
   }
 ]
